@@ -41,6 +41,7 @@ export default function Profile() {
   }
 
   const isStudent = Boolean(profile.student_id);
+  const isReadOnlyAdministration = profile.role === "administration";
   const avatar = profile.avatar_url ? (
     <img className="profile-avatar" src={profile.avatar_url} alt={`${profile.full_name} profile`} />
   ) : (
@@ -60,11 +61,17 @@ export default function Profile() {
 
       <div className="card profile-card">
         <h2>Profile picture</h2>
-        <p className="muted">Use a clear image up to 2 MB.</p>
-        <input ref={inputRef} type="file" accept="image/*" onChange={handlePictureChange} hidden />
-        <button className="btn" type="button" onClick={() => inputRef.current.click()} disabled={busy}>
-          {busy ? "Uploading..." : profile.avatar_url ? "Change picture" : "Add picture"}
-        </button>
+        {isReadOnlyAdministration ? (
+          <p className="muted">Profile pictures are read-only for this role.</p>
+        ) : (
+          <>
+            <p className="muted">Use a clear image up to 2 MB.</p>
+            <input ref={inputRef} type="file" accept="image/*" onChange={handlePictureChange} hidden />
+            <button className="btn" type="button" onClick={() => inputRef.current.click()} disabled={busy}>
+              {busy ? "Uploading..." : profile.avatar_url ? "Change picture" : "Add picture"}
+            </button>
+          </>
+        )}
         <ErrorMessage message={error} />
         {message && <div className="notice ok">{message}</div>}
       </div>

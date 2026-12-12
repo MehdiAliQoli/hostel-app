@@ -8,9 +8,10 @@ export function useAuth() {
   return useContext(AuthContext);
 }
 
-// Picks the main role from the list of roles (admin > warden > student).
+// Picks the main role from the list of roles (admin > administration > warden > student).
 function pickRole(roles) {
   if (roles.includes("admin")) return "admin";
+  if (roles.includes("administration")) return "administration";
   if (roles.includes("warden")) return "warden";
   return "student";
 }

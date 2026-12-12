@@ -23,6 +23,7 @@ import AdminPeople from "./pages/AdminPeople";
 
 const student = ["student"];
 const staff = ["warden", "admin"];
+const reportingStaff = ["warden", "admin", "administration"];
 const adminOnly = ["admin"];
 
 // Lists every page (route). Each page is wrapped to check the role.
@@ -40,8 +41,8 @@ export default function App() {
         <Route path="/cabinet" element={<ProtectedRoute roles={student}><Cabinet /></ProtectedRoute>} />
         <Route path="/polls" element={<ProtectedRoute roles={student}><Polls /></ProtectedRoute>} />
 
-        <Route path="/admin-dashboard" element={<ProtectedRoute roles={staff}><AdminDashboard /></ProtectedRoute>} />
-        <Route path="/students/:studentId" element={<ProtectedRoute roles={staff}><StudentDetail /></ProtectedRoute>} />
+        <Route path="/admin-dashboard" element={<ProtectedRoute roles={reportingStaff}><AdminDashboard /></ProtectedRoute>} />
+        <Route path="/students/:studentId" element={<ProtectedRoute roles={reportingStaff}><StudentDetail /></ProtectedRoute>} />
         <Route path="/warden/presentations" element={<ProtectedRoute roles={staff}><WardenPresentations /></ProtectedRoute>} />
         <Route path="/warden/tests" element={<ProtectedRoute roles={staff}><WardenTests /></ProtectedRoute>} />
         <Route path="/warden/discipline" element={<ProtectedRoute roles={staff}><WardenDiscipline /></ProtectedRoute>} />

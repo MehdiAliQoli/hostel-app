@@ -18,6 +18,10 @@ const wardenLinks = [
   ["/warden/polls", "Polls"],
   ["/warden/notifications", "Events"],
 ];
+const administrationLinks = [
+  ["/", "Home"],
+  ["/admin-dashboard", "Student results"],
+];
 const adminExtraLinks = [
   ["/admin/weightage", "Weightage"],
   ["/admin/awards", "Awards"],
@@ -47,6 +51,7 @@ export default function Navbar() {
   let links = studentLinks;
   if (profile.role === "warden") links = wardenLinks;
   if (profile.role === "admin") links = [...wardenLinks, ...adminExtraLinks];
+  if (profile.role === "administration") links = administrationLinks;
 
   // Logs out and goes to the login page.
   async function handleLogout() {

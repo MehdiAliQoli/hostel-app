@@ -11,9 +11,10 @@
 // COMMANDS (run from the project folder):
 //   Create students from a CSV (columns: full_name,erp,room_no,batch,year_level,group_code):
 //     node scripts/create_users.js students students.csv
-//   Create a warden or an admin:
+//   Create a warden, admin, or read-only administration account:
 //     node scripts/create_users.js staff --role warden --username warden1 --name "Name"
 //     node scripts/create_users.js staff --role admin  --username admin1  --name "Name"
+//     node scripts/create_users.js staff --role administration --username viewer1 --name "Name"
 //   Give someone a new random password (also forces a password change at next login):
 //     node scripts/create_users.js reset --id 12345
 //   Deactivate a student who leaves:
@@ -210,14 +211,14 @@ async function createStudents(csvFile) {
   }
 }
 
-// Creates a warden or an admin, prints the password once.
-// Admins also get a row in "wardens" so they can create cabinets, polls and so on.
+// Creates a staff account and prints the password once.
+// Wardens and admins get a wardens row because they can create staff-managed records.
 async function createStaff(args) {
   const role = getFlag(args, "--role");
   const username = getFlag(args, "--username");
   const name = getFlag(args, "--name");
-  if (!["warden", "admin"].includes(role) || !username || !name) {
-    console.error('Usage: node scripts/create_users.js staff --role warden|admin --username warden1 --name "Name"');
+  if (!["warden", "admin", "administration"].includes(role) || !username || !name) {
+    console.error('Usage: node scripts/create_users.js staff --role warden|admin|administration --username user1 --name "Name"');
     process.exit(1);
   }
   if (await findUser(username)) {
@@ -226,10 +227,12 @@ async function createStaff(args) {
   }
   const password = randomPassword();
   const { userId, authId } = await createLogin(username, name, role, password);
-  const warden = await supabase.from("wardens").insert({ user_id: userId });
-  if (warden.error) {
-    await supabase.auth.admin.deleteUser(authId);
-    throw warden.error;
+  if (role !== "administration") {
+    const warden = await supabase.from("wardens").insert({ user_id: userId });
+    if (warden.error) {
+      await supabase.auth.admin.deleteUser(authId);
+      throw warden.error;
+    }
   }
   console.log(`Created ${role} "${username}" (${name}).`);
   console.log(`Password (shown only once): ${password}`);
