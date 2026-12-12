@@ -57,10 +57,10 @@ export default function Home() {
   return (
     <div className="page">
       <section className="home-hero">
-        <img className="home-logo" src="/assets/Meezan%20logo.jpg" alt="Meezan Hostel logo" />
+        <img className="home-logo" src="/assets/Meezan%20logo.jpg" alt="Meezan Hostel Karachi logo" />
         <div>
           <p className="eyebrow">Welcome to</p>
-          <h1>Meezan Hostel</h1>
+          <h1>Meezan Hostel Karachi</h1>
           <p className="muted">Stay connected with hostel events, activities, and academic updates.</p>
         </div>
       </section>

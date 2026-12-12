@@ -9,7 +9,7 @@ export default function ProtectedRoute({ roles, children }) {
   const location = useLocation();
 
   if (loading) return <div className="page"><Loading /></div>;
-  if (!profile) return <Navigate to="/login" replace />;
+  if (!profile) return <Navigate to="/login" replace state={{ from: location }} />;
   if (profile.must_change_password && location.pathname !== "/change-password") {
     return <Navigate to="/change-password" replace />;
   }

@@ -149,7 +149,7 @@ export default function WardenCabinet() {
     try {
       const doc = new jsPDF();
       doc.setFontSize(22);
-      doc.text("Meezan Hostel", 14, 20);
+      doc.text("Meezan Hostel Karachi", 14, 20);
       doc.setFontSize(14);
       const label = new Date(month + "-01T00:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
       doc.text("Cabinet for " + label, 14, 30);

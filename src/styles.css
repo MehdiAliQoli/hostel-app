@@ -1,4 +1,4 @@
-/* Meezan Hostel styles. Colors are defined once here. */
+/* Meezan Hostel Karachi styles. Colors are defined once here. */
 :root {
   --ink: #16211f;
   --muted: #5d6d6a;
@@ -30,7 +30,7 @@ a { color: var(--green); }
 /* Navbar */
 .navbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; padding: 0.6rem 1.2rem; background: var(--green); color: #fff; box-shadow: 0 2px 8px rgba(10, 52, 48, 0.18); }
 .navbar-top { display: flex; align-items: center; }
-.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.15rem 0.3rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: Georgia, serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.15rem 0.3rem; white-space: nowrap; flex-shrink: 0; }
 .navbar .brand:hover { background: transparent; }
 .brand-logo { width: 2.25rem; height: 2.25rem; object-fit: cover; border-radius: 50%; background: #fff; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; flex: 1; }
@@ -116,7 +116,7 @@ table.data tr.highlight td { background: #fbf1da; font-weight: 600; }
 .login-wrap { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
 .login-side { background: var(--green); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem; text-align: center; }
 .login-logo { width: 8rem; height: 8rem; object-fit: cover; border: 5px solid rgba(255, 255, 255, 0.9); border-radius: 50%; margin-bottom: 1.4rem; box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2); }
-.login-side h1 { font-size: 3rem; letter-spacing: 0.01em; margin-bottom: 0.5rem; }
+.login-side h1 { font-size: clamp(2.2rem, 4vw, 3rem); letter-spacing: 0.01em; margin-bottom: 0.5rem; }
 .login-side p { color: #b9d2ce; max-width: 24rem; margin: 0; }
 .login-form { display: flex; flex-direction: column; justify-content: center; padding: 3rem; max-width: 460px; width: 100%; margin: 0 auto; }
 @media (max-width: 760px) {

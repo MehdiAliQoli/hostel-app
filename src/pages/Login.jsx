@@ -1,18 +1,25 @@
 import { useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import ErrorMessage from "../components/ErrorMessage";
 
 // Login page: ERP number / username + password. No sign-up, no forgot-password email.
 export default function Login() {
   const { profile, loading, notice, signIn } = useAuth();
+  const location = useLocation();
   const [loginId, setLoginId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   if (!loading && profile) {
-    return <Navigate to={profile.must_change_password ? "/change-password" : "/"} replace />;
+    const destination = location.state?.from;
+    const redirectTo = profile.must_change_password
+      ? "/change-password"
+      : destination
+        ? { pathname: destination.pathname, search: destination.search, hash: destination.hash }
+        : "/";
+    return <Navigate to={redirectTo} replace />;
   }
 
   // Sends the login request and shows a friendly error if it fails.
@@ -36,7 +43,7 @@ export default function Login() {
   return (
     <div className="login-wrap">
       <div className="login-side">
-        <img className="login-logo" src="/assets/Meezan%20logo.jpg" alt="Meezan Hostel logo" />
+        <img className="login-logo" src="/assets/Meezan%20logo.jpg" alt="Meezan Hostel Karachi logo" />
         <h1>Meezan Hostel Karachi</h1>
         <p>Welcome to Meezan Hostel Karachi student portal</p>
       </div>

@@ -1,5 +1,5 @@
 // =====================================================================
-// Meezan Hostel: local admin script (run on YOUR laptop only, never in the website).
+// Meezan Hostel Karachi: local admin script (run on YOUR laptop only, never in the website).
 // This is the ONLY way accounts are created, reset or deactivated.
 //
 // SETUP (once):

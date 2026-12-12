@@ -65,7 +65,7 @@ export default function Navbar() {
       <div className="navbar-top">
         <NavLink className="brand" to="/" onClick={closeMenu}>
           <img className="brand-logo" src="/assets/Meezan%20logo.jpg" alt="" />
-          <span>Meezan Hostel</span>
+          <span>Meezan Hostel Karachi</span>
         </NavLink>
         <button
           className="nav-toggle"
