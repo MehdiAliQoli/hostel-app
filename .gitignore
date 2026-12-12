@@ -13,6 +13,9 @@ dist-ssr
 students.csv
 students_credentials.csv
 
+# Keep the project README out of public deployments/repositories
+/README.md
+
 # Logs, caches, and local deployment metadata
 *.log
 npm-debug.log*
