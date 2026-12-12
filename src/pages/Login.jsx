@@ -37,14 +37,14 @@ export default function Login() {
     <div className="login-wrap">
       <div className="login-side">
         <img className="login-logo" src="/assets/Meezan%20logo.jpg" alt="Meezan Hostel logo" />
-        <h1>Meezan Hostel</h1>
-        <p>A supportive residential community dedicated to student growth, academic excellence, and well-being.</p>
+        <h1>Meezan Hostel Karachi</h1>
+        <p>Welcome to Meezan Hostel Karachi student portal</p>
       </div>
       <form className="login-form" onSubmit={handleSubmit}>
         <h2>Log in</h2>
         <div className="form-stack">
           <label>
-            ERP number / username
+            Student ID / username
             <input value={loginId} onChange={(e) => setLoginId(e.target.value)} autoComplete="username" required />
           </label>
           <label>
